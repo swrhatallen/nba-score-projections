@@ -1,0 +1,40 @@
+name: Update NBA data
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+    - cron: "0 8,14,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run formula and parser tests
+        run: python -m unittest discover -s tests -v
+      - name: Fetch and validate data
+        run: |
+          python scripts/fetch_nba_data.py
+          python scripts/validate_data.py public/data/nba_data.json
+      - name: Commit snapshot when changed
+        run: |
+          if ! git diff --quiet -- public/data/nba_data.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/nba_data.json
+            git commit -m "Update NBA data snapshot"
+            git push
+          fi
