@@ -16,9 +16,9 @@ const TEAM_NAMES: Record<string, string> = {
   UTA: "Utah Jazz", WAS: "Washington Wizards",
 };
 const METRICS: { key: keyof MetricSet; label: string; short: string }[] = [
-  { key: "oeff", label: "Offensive Efficiency", short: "OEff" },
-  { key: "deff", label: "Defensive Efficiency", short: "DEff" },
-  { key: "poss", label: "Possessions per Game", short: "Poss" },
+  { key: "oeff", label: "Hücum Verimliliği", short: "OEff" },
+  { key: "deff", label: "Savunma Verimliliği", short: "DEff" },
+  { key: "poss", label: "Maç Başına Pozisyon", short: "Poss" },
 ];
 const STAT_KEYS: (keyof MetricSet)[] = ["oeff", "deff", "poss"];
 
@@ -30,19 +30,19 @@ function todayInIstanbul() {
 }
 
 function shortDate(date: string) {
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("tr-TR", {
     timeZone: "Europe/Istanbul", weekday: "short", month: "short", day: "numeric",
   }).format(new Date(`${date}T12:00:00Z`));
 }
 
 function tipTime(value: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    timeZone: "Europe/Istanbul", hour: "numeric", minute: "2-digit",
+  return new Intl.DateTimeFormat("tr-TR", {
+    timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit",
   }).format(new Date(value));
 }
 
 function statusLabel(status: Game["status"]) {
-  return status === "live" ? "Live" : status === "final" ? "Final" : "Scheduled";
+  return status === "live" ? "Canlı" : status === "final" ? "Bitti" : "Başlamadı";
 }
 
 function loadOverrides(): Overrides {
@@ -90,13 +90,13 @@ function App() {
     setLoading(true);
     try {
       const response = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
-      if (!response.ok) throw new Error(`Data request failed (${response.status}).`);
+      if (!response.ok) throw new Error(`Veri isteği başarısız oldu (${response.status}).`);
       const next = await response.json() as Bundle;
-      if (!Array.isArray(next.games) || !next.teams) throw new Error("The data bundle is incomplete.");
+      if (!Array.isArray(next.games) || !next.teams) throw new Error("Veri paketi eksik veya hatalı.");
       setBundle(next);
       setLoadError("");
     } catch (error) {
-      setLoadError(error instanceof Error ? error.message : "Unable to load the NBA data bundle.");
+      setLoadError(error instanceof Error ? error.message : "NBA veri paketi yüklenemedi.");
     } finally {
       setLoading(false);
     }
@@ -206,30 +206,30 @@ function App() {
       setImportOpen(false);
       setImportText("");
     } catch (error) {
-      setImportError(error instanceof Error ? error.message : "Backup data could not be parsed.");
+      setImportError(error instanceof Error ? error.message : "Yedek veri ayrıştırılamadı.");
     }
   }
 
   if (!bundle && !loadError) {
-    return <main className="loading-screen"><div className="brand-mark">B</div><p>Loading NBA data…</p></main>;
+    return <main className="loading-screen"><div className="brand-mark">B</div><p>NBA verileri yükleniyor…</p></main>;
   }
 
   return (
     <div className="app-shell">
       <header className="topbar">
-        <button className="brand" onClick={() => setSelectedGameId(null)} aria-label="Go to daily schedule">
+        <button className="brand" onClick={() => setSelectedGameId(null)} aria-label="Günlük maç programına dön">
           <span className="brand-mark">B</span><span>BASELINE<span className="brand-dot">.</span></span>
-          <span className="brand-sub">NBA PROJECTIONS</span>
+          <span className="brand-sub">NBA SKOR TAHMİNLERİ</span>
         </button>
         <div className="top-actions">
           <div className={`source-pill ${bundle?.source_status || "cached"}`}>
-            <i />{bundle?.source_status === "live" ? "Live data" : bundle?.source_status === "fallback_demo" ? "Demo data" : "Cached data"}
+            <i />{bundle?.source_status === "live" ? "Canlı" : bundle?.source_status === "fallback_demo" ? "Örnek Veri" : "Önbellek"}
           </div>
-          <button className="icon-button" onClick={() => setDark(!dark)} aria-label="Toggle theme" title="Toggle theme">
+          <button className="icon-button" onClick={() => setDark(!dark)} aria-label="Temayı değiştir" title="Temayı değiştir">
             {dark ? "☼" : "☾"}
           </button>
           <button className="refresh-button" onClick={() => void refresh()} disabled={loading}>
-            <span className={loading ? "spin" : ""}>↻</span><span>{loading ? "Updating" : "Refresh"}</span>
+            <span className={loading ? "spin" : ""}>↻</span><span>{loading ? "Güncelleniyor" : "Verileri Yenile"}</span>
           </button>
         </div>
       </header>
@@ -237,23 +237,23 @@ function App() {
       <main className="page-content">
         <section className="status-row">
           <div>
-            <span className="eyebrow">DATA SNAPSHOT</span>
-            <span className="updated-time">{bundle ? new Intl.DateTimeFormat("en-US", {
+            <span className="eyebrow">VERİ DURUMU</span>
+            <span className="updated-time">{bundle ? new Intl.DateTimeFormat("tr-TR", {
               timeZone: "Europe/Istanbul", dateStyle: "medium", timeStyle: "short",
-            }).format(new Date(bundle.last_updated)) : "Unavailable"} TRT</span>
+            }).format(new Date(bundle.last_updated)) : "Kullanılamıyor"} TSİ</span>
           </div>
-          <a className="workflow-link" href={WORKFLOW_URL} target="_blank" rel="noreferrer">Run data update ↗</a>
+          <a className="workflow-link" href={WORKFLOW_URL} target="_blank" rel="noreferrer">Veri güncellemeyi çalıştır ↗</a>
         </section>
 
         {(bundle?.source_status === "cached" || bundle?.source_status === "fallback_demo" || loadError) && (
           <aside className={`notice ${bundle?.source_status === "fallback_demo" ? "demo-notice" : ""}`}>
             <span className="notice-icon">{bundle?.source_status === "fallback_demo" ? "◆" : "!"}</span>
             <div>
-              <strong>{bundle?.source_status === "fallback_demo" ? "Demo snapshot — not live data" : "Showing the last available snapshot"}</strong>
+              <strong>{bundle?.source_status === "fallback_demo" ? "Örnek veri gösteriliyor — canlı veri değil" : "Son kullanılabilir önbellek verisi gösteriliyor"}</strong>
               <p>{loadError || Object.entries(bundle?.sources || {})
                 .filter(([, source]) => source.message)
                 .map(([name, source]) => `${name}: ${source.message}`).join(" · ")
-                || "The latest scheduled data refresh did not complete."}</p>
+                || "Son zamanlanmış veri güncellemesi tamamlanamadı."}</p>
             </div>
           </aside>
         )}
@@ -302,31 +302,31 @@ function App() {
       {importOpen && (
         <div className="modal-backdrop" role="presentation" onClick={() => setImportOpen(false)}>
           <section className="modal" role="dialog" aria-modal="true" aria-labelledby="import-title" onClick={(event) => event.stopPropagation()}>
-            <button className="modal-close" onClick={() => setImportOpen(false)} aria-label="Close">×</button>
-            <span className="eyebrow">LOCAL DATA ONLY</span>
-            <h2 id="import-title">Import backup data</h2>
-            <p>Paste a CSV with columns <code>team,split,oeff,deff,poss</code>, or paste one raw tab-separated TeamRankings table.</p>
+            <button className="modal-close" onClick={() => setImportOpen(false)} aria-label="Kapat">×</button>
+            <span className="eyebrow">YALNIZCA BU TARAYICIDA</span>
+            <h2 id="import-title">Yedek Veri Yükle</h2>
+            <p><code>team,split,oeff,deff,poss</code> sütunlarına sahip bir CSV yapıştırın veya TeamRankings'ten kopyaladığınız ham sekme ayrımlı tabloyu yapıştırın.</p>
             <label className="upload-button">
-              Upload CSV
+              CSV Yükle
               <input type="file" accept=".csv,text/csv" onChange={(event) => {
                 const file = event.target.files?.[0];
                 if (file) void file.text().then((text) => setImportText(text));
               }} />
             </label>
-            <label className="import-metric">Raw table metric
+            <label className="import-metric">Ham tablo istatistiği
               <select value={importMetric} onChange={(event) => setImportMetric(event.target.value as keyof MetricSet)}>
-                <option value="oeff">Offensive Efficiency (OEff)</option>
-                <option value="deff">Defensive Efficiency (DEff)</option>
-                <option value="poss">Possessions per Game (Poss)</option>
+                <option value="oeff">Hücum Verimliliği (OEff)</option>
+                <option value="deff">Savunma Verimliliği (DEff)</option>
+                <option value="poss">Maç Başına Pozisyon (Poss)</option>
               </select>
             </label>
             <textarea value={importText} onChange={(event) => setImportText(event.target.value)} placeholder={"team,split,oeff,deff,poss\nBOS,2026,1.14,1.07,99.2"} rows={9} />
             {importError && <p className="field-error">{importError}</p>}
-            <button className="primary-button" onClick={() => applyBackup(importText)}>Import to this browser</button>
+            <button className="primary-button" onClick={() => applyBackup(importText)}>Bu tarayıcıya aktar</button>
           </section>
         </div>
       )}
-      <footer>PROJECTIONS ARE ESTIMATES · ALL TIMES DISPLAYED IN EUROPE/ISTANBUL (TRT)</footer>
+      <footer>TAHMİNLER İSTATİSTİKSEL ÖNGÖRÜDÜR · TÜM SAATLER TÜRKİYE SAATİYLE (TSİ) GÖSTERİLİR</footer>
     </div>
   );
 }
@@ -346,13 +346,13 @@ type ScheduleProps = {
 function Schedule(props: ScheduleProps) {
   const { date, today, offset, availableDates, games, bundle, selectedMode, seasonWeight,
     onMode, onWeight, onDate, onSelect, displayedProjection } = props;
-  const shortLabel = offset === -1 ? "Yesterday" : offset === 0 ? "Today" : offset === 1 ? "Tomorrow" : shortDate(date);
+  const shortLabel = offset === -1 ? "Dün" : offset === 0 ? "Bugün" : offset === 1 ? "Yarın" : shortDate(date);
   return (
     <>
       <section className="hero">
-        <div><span className="eyebrow">THE DAILY BOARD</span><h1>{offset === 0 ? "Tonight's slate" : `${shortLabel}'s slate`}</h1>
-          <p>Every matchup. One transparent baseline.</p></div>
-        <div className="board-date">{shortDate(date)}<span>TRT · {date}</span></div>
+        <div><span className="eyebrow">GÜNLÜK PROGRAM</span><h1>{offset === 0 ? "Bugünün maç programı" : offset === -1 ? "Dünün maç programı" : offset === 1 ? "Yarının maç programı" : `${shortLabel} maç programı`}</h1>
+          <p>Her eşleşme. Tek ve şeffaf bir tahmin modeli.</p></div>
+        <div className="board-date">{shortDate(date)}<span>TSİ · {date}</span></div>
       </section>
       <section className="date-controls">
         <div className="date-buttons">
@@ -361,11 +361,11 @@ function Schedule(props: ScheduleProps) {
             target.setUTCDate(target.getUTCDate() + delta);
             const value = target.toISOString().slice(0, 10);
             return <button key={delta} className={date === value ? "date-button active" : "date-button"} onClick={() => onDate(value)}>
-              {delta === -1 ? "Yesterday" : delta === 0 ? "Today" : "Tomorrow"}
+              {delta === -1 ? "Dün" : delta === 0 ? "Bugün" : "Yarın"}
             </button>;
           })}
         </div>
-        <label className="date-picker">Jump to date
+        <label className="date-picker">Tarihe git
           <select value={date} onChange={(event) => onDate(event.target.value)}>
             {[...new Set([...availableDates, date])].sort().map((value) =>
               <option key={value} value={value}>{shortDate(value)} · {value}</option>)}
@@ -373,17 +373,17 @@ function Schedule(props: ScheduleProps) {
         </label>
       </section>
       <section className="board-toolbar">
-        <div><strong>{games.length.toString().padStart(2, "0")}</strong><span> MATCHUPS</span></div>
+        <div><strong>{games.length.toString().padStart(2, "0")}</strong><span> MAÇ</span></div>
         <div className="projection-switch">
           {(["2026", "last3", "blend"] as ViewMode[]).map((value) => <button key={value}
             className={selectedMode === value ? "selected" : ""} onClick={() => onMode(value)}>
-            {value === "2026" ? "2026" : value === "last3" ? "Last 3" : "Blend"}
+            {value === "2026" ? "2026" : value === "last3" ? "Son 3 Maç" : "Karma"}
           </button>)}
         </div>
       </section>
       {selectedMode === "blend" && <div className="blend-control compact-blend">
-        <span>Season {seasonWeight}%</span><input type="range" min="0" max="100" value={seasonWeight}
-          onChange={(event) => onWeight(Number(event.target.value))} /><span>Last 3 {100 - seasonWeight}%</span>
+        <span>2026 Sezon %{seasonWeight}</span><input type="range" min="0" max="100" value={seasonWeight}
+          onChange={(event) => onWeight(Number(event.target.value))} /><span>Son 3 Maç %{100 - seasonWeight}</span>
       </div>}
       {games.length ? <section className="game-list">
         {games.map((game) => {
@@ -397,23 +397,23 @@ function Schedule(props: ScheduleProps) {
           return <button className="game-card" key={game.id} onClick={() => onSelect(game)}>
             <div className="game-card-head">
               <span className={`game-status ${game.status}`}><i />{statusLabel(game.status)}</span>
-              <span className="tip-time">{tipTime(game.start_time)} <small>TRT · Slate {game.slate_date}</small></span>
+              <span className="tip-time">{tipTime(game.start_time)} <small>TSİ · Maç Günü {game.slate_date}</small></span>
               <span className="card-arrow">↗</span>
             </div>
-            {mappingError && <span className="mapping-error">Team Mapping Error · Check unmatched names</span>}
+            {mappingError && <span className="mapping-error">Veri Eşleştirme Hatası · Eşleşmeyen takım adlarını kontrol edin</span>}
             <div className="matchup-row">
               <TeamLine side="away" team={game.away} stats={away} projection={awayScore} isWinner={winner === "away"} actual={game.score?.away} status={game.status} />
-              <div className="vs-column"><span>AT</span><i /></div>
+              <div className="vs-column"><span>@</span><i /></div>
               <TeamLine side="home" team={game.home} stats={home} projection={homeScore} isWinner={winner === "home"} actual={game.score?.home} status={game.status} />
             </div>
             <div className="card-foot">
-              <span>{selectedMode === "2026" ? "2026 PROJECTION" : selectedMode === "last3" ? "LAST 3 PROJECTION" : "BLENDED PROJECTION"}</span>
-              {projection && <span className="card-total">TOTAL <b>{formatScore(homeScore + awayScore)}</b><i /> SPREAD <b>{formatScore(Math.abs(homeScore - awayScore))}</b></span>}
+              <span>{selectedMode === "2026" ? "2026 SEZON TAHMİNİ" : selectedMode === "last3" ? "SON 3 MAÇ TAHMİNİ" : "KARMA TAHMİN"}</span>
+              {projection && <span className="card-total">TOPLAM <b>{formatScore(homeScore + awayScore)}</b><i /> FARK <b>{formatScore(Math.abs(homeScore - awayScore))}</b></span>}
             </div>
           </button>;
         })}
-      </section> : <div className="empty-state"><span>◷</span><h2>No games in this slate</h2><p>Select another date or check back after the next data update.</p></div>}
-      <div className="source-note"><span>PROJECTION MODEL</span> Season efficiency × team pace, averaged with opponent defense. {bundle?.source_status === "fallback_demo" && <b>Sample figures for interface preview only.</b>}</div>
+      </section> : <div className="empty-state"><span>◷</span><h2>Bu günde maç bulunamadı</h2><p>Başka bir tarih seçin veya bir sonraki veri güncellemesinden sonra tekrar kontrol edin.</p></div>}
+      <div className="source-note"><span>TAHMİN MODELİ</span> Sezon verimliliği × takım temposu, rakip savunma ile ortalanarak hesaplanır. {bundle?.source_status === "fallback_demo" && <b>Arayüz önizlemesi için örnek veriler kullanılıyor.</b>}</div>
     </>
   );
 }
@@ -427,8 +427,8 @@ function TeamLine({ side, team, stats, projection, isWinner, actual, status }: {
     <div className={`team-monogram monogram-${code.slice(0, 1)}`}>{code.slice(0, 1)}</div>
     <div className="team-ident"><strong>{stats?.name || team.name}</strong><span>{code}</span></div>
     <div className={`score-block ${isWinner ? "projected-winner" : ""}`}>
-      {status === "final" && typeof actual === "number" && <small className="actual-score">ACTUAL {actual}</small>}
-      <strong>{formatScore(projection)}</strong><small>PROJECTED</small>
+      {status === "final" && typeof actual === "number" && <small className="actual-score">GERÇEK {actual}</small>}
+      <strong>{formatScore(projection)}</strong><small>TAHMİN</small>
     </div>
   </div>;
 }
@@ -455,48 +455,48 @@ function Detail(props: DetailProps) {
   };
   return (
     <>
-      <button className="back-button" onClick={onBack}>← <span>Back to schedule</span></button>
+      <button className="back-button" onClick={onBack}>← <span>Maç programına dön</span></button>
       <section className="detail-heading">
-        <span className="eyebrow">{shortDate(game.slate_date)} · {tipTime(game.start_time)} TRT</span>
+        <span className="eyebrow">{shortDate(game.slate_date)} · {tipTime(game.start_time)} TSİ</span>
         <h1>{away?.name || game.away.name} <i>@</i> {home?.name || game.home.name}</h1>
         <span className={`game-status ${game.status}`}><i />{statusLabel(game.status)}</span>
       </section>
-      {(!home || !away) && <div className="mapping-error detail-mapping">Team Mapping Error · Stats unavailable for this matchup.</div>}
+      {(!home || !away) && <div className="mapping-error detail-mapping">Veri Eşleştirme Hatası · Bu eşleşme için istatistikler kullanılamıyor.</div>}
 
       <section className="detail-toolbar">
         <div className="projection-switch">
           {(["2026", "last3", "blend"] as ViewMode[]).map((value) => <button key={value}
             className={mode === value ? "selected" : ""} onClick={() => onMode(value)}>
-            {value === "2026" ? "2026 Season" : value === "last3" ? "Last 3 Games" : "Weighted Blend"}
+            {value === "2026" ? "2026 Sezon Geneli" : value === "last3" ? "Son 3 Maç (Last 3)" : "Ağırlıklı Karma"}
           </button>)}
         </div>
         <div className="pace-control">
-          <span>Pace</span>
+          <span>Tempo</span>
           <button className={blendedPace ? "toggle active" : "toggle"} onClick={() => onPace(!blendedPace)} aria-pressed={blendedPace}><i /></button>
-          <b>{blendedPace ? "Blended Game Pace" : "Each Team’s Own Pace"}</b>
+          <b>{blendedPace ? "Ortak Maç Temposu" : "Her Takım Kendi Temposunda"}</b>
         </div>
-        {mode === "blend" && <div className="blend-control"><span>Season {seasonWeight}%</span>
+        {mode === "blend" && <div className="blend-control"><span>2026 Sezon %{seasonWeight}</span>
           <input type="range" min="0" max="100" value={seasonWeight} onChange={(event) => onWeight(Number(event.target.value))} />
-          <span>Last 3 {100 - seasonWeight}%</span></div>}
+          <span>Son 3 Maç %{100 - seasonWeight}</span></div>}
       </section>
 
       <section className="scoreboard">
-        <div className="scoreboard-top"><span className="eyebrow">PROJECTED SCOREBOARD</span><span>{mode === "blend" ? `BLEND · ${seasonWeight}/${100 - seasonWeight}` : mode === "2026" ? "2026 SEASON" : "LAST 3 GAMES"}</span></div>
+        <div className="scoreboard-top"><span className="eyebrow">TAHMİNİ SKORBORD</span><span>{mode === "blend" ? `KARMA · %${seasonWeight} / %${100 - seasonWeight}` : mode === "2026" ? "2026 SEZON GENELİ" : "SON 3 MAÇ (LAST 3)"}</span></div>
         <div className="score-columns">
           <ScoreTeam team={away} teamRef={game.away} score={projection?.away} winner={!!projection && projection.away > projection.home} />
-          <div className="score-divider"><span>AT</span><i /></div>
+          <div className="score-divider"><span>@</span><i /></div>
           <ScoreTeam team={home} teamRef={game.home} score={projection?.home} winner={!!projection && projection.home > projection.away} />
         </div>
         <div className="scoreboard-foot">
-          <div><span>PROJECTED TOTAL</span><strong>{projection ? formatScore(projection.home + projection.away) : "—"}</strong></div>
-          <div><span>PROJECTED MARGIN</span><strong>{projection ? `${formatScore(Math.abs(projection.home - projection.away))} ${projection.home > projection.away ? "HOME" : "AWAY"}` : "—"}</strong></div>
+          <div><span>TAHMİNİ TOPLAM SAYI</span><strong>{projection ? formatScore(projection.home + projection.away) : "—"}</strong></div>
+          <div><span>TAHMİNİ FARK</span><strong>{projection ? `${formatScore(Math.abs(projection.home - projection.away))} ${projection.home > projection.away ? "EV" : "DEP"}` : "—"}</strong></div>
           {game.status === "final" && typeof game.score?.home === "number" && typeof game.score.away === "number" && (
-            <div><span>FINAL SCORE / ERROR</span><strong>{game.score.away}–{game.score.home} · {projection ? `±${formatScore(Math.abs((game.score.home - game.score.away) - (projection.home - projection.away)))}` : ""}</strong></div>
+            <div><span>GERÇEK SKOR / HATA</span><strong>{game.score.away}–{game.score.home} · {projection ? `±${formatScore(Math.abs((game.score.home - game.score.away) - (projection.home - projection.away)))}` : ""}</strong></div>
           )}
         </div>
-        {projection && (projection.homeNormalized || projection.awayNormalized) && <div className="normalization-note">↗ Per-100 efficiency auto-normalized to per-possession values.</div>}
+        {projection && (projection.homeNormalized || projection.awayNormalized) && <div className="normalization-note">↗ 100 hücumluk verimlilik değerleri otomatik olarak 1 hücum ölçeğine çevrildi.</div>}
       </section>
-      <section className="split-comparison" aria-label="Season and recent projection comparison">
+      <section className="split-comparison" aria-label="Sezon ve son 3 maç tahmin karşılaştırması">
         {(["2026", "last3"] as Split[]).map((split) => (
           <ProjectionComparison key={split} split={split} result={getProjection(game, split)}
             awayName={away?.name || game.away.name} homeName={home?.name || game.home.name} />
@@ -504,14 +504,14 @@ function Detail(props: DetailProps) {
       </section>
 
       <section className="data-section">
-        <div className="section-heading"><div><span className="eyebrow">TEAMRANKINGS DATA</span><h2>Efficiency &amp; pace</h2></div>
-          <div className="section-actions"><button className="text-button" onClick={onImport}>＋ Import backup data</button>
-            <button className={editing ? "text-button active-text" : "text-button"} onClick={() => onEdit(!editing)}>{editing ? "Done editing" : "✎ Edit stats manually"}</button></div>
+        <div className="section-heading"><div><span className="eyebrow">TEAMRANKINGS VERİLERİ</span><h2>Verimlilik ve tempo</h2></div>
+          <div className="section-actions"><button className="text-button" onClick={onImport}>＋ Yedek Veri Yükle</button>
+            <button className={editing ? "text-button active-text" : "text-button"} onClick={() => onEdit(!editing)}>{editing ? "Düzenlemeyi Bitir" : "✎ Verileri Manuel Düzenle"}</button></div>
         </div>
-        {editing && <div className="editor-banner"><span>Overrides are saved in this browser only.</span><button onClick={onReset}>Reset to source data</button></div>}
+        {editing && <div className="editor-banner"><span>Değişiklikler yalnızca bu tarayıcıda saklanır.</span><button onClick={onReset}>Kaynak veriye sıfırla</button></div>}
         <div className="metrics-table-wrap">
           <table className="metrics-table">
-            <thead><tr><th>Metric</th><th>{game.away.code || "Away"} <small>AWAY</small></th><th>{game.home.code || "Home"} <small>HOME</small></th></tr></thead>
+            <thead><tr><th>İstatistik</th><th>{game.away.code || "Dep"} <small>DEP</small></th><th>{game.home.code || "Ev"} <small>EV</small></th></tr></thead>
             <tbody>{METRICS.map((metric) => <MetricRows key={metric.key} metric={metric} game={game} editing={editing}
               awayCode={game.away.code} homeCode={game.home.code} away={away} home={home}
               teamStats={teamStats} onMetric={onMetric} />)}</tbody>
@@ -520,15 +520,15 @@ function Detail(props: DetailProps) {
       </section>
 
       <section className="data-section breakdown-section">
-        <div className="section-heading"><div><span className="eyebrow">SHOW YOUR WORK</span><h2>Calculation breakdown</h2></div>
-          <span className="breakdown-tag">{blendedPace ? "BLENDED GAME PACE" : "OWN TEAM PACE"}</span></div>
+        <div className="section-heading"><div><span className="eyebrow">ŞEFFAF HESAP</span><h2>Hesaplama adımları</h2></div>
+          <span className="breakdown-tag">{blendedPace ? "ORTAK MAÇ TEMPOSU" : "HER TAKIM KENDİ TEMPOSUNDA"}</span></div>
         {(["2026", "last3"] as Split[]).map((split) => {
           const result = getProjection(game, split);
           const hs = teamStats(game.home.code, split);
           const as = teamStats(game.away.code, split);
-          if (!result || !hs || !as) return <p className="empty-detail" key={split}>Team metrics are unavailable for this calculation.</p>;
+          if (!result || !hs || !as) return <p className="empty-detail" key={split}>Bu hesaplama için takım verileri kullanılamıyor.</p>;
           return <div className="split-breakdown" key={split}>
-            <h3>{split === "2026" ? "2026 Season" : "Last 3 Games"}</h3>
+            <h3>{split === "2026" ? "2026 Sezon Geneli" : "Son 3 Maç (Last 3)"}</h3>
             <FormulaLine name={game.home.name} ownOeff={hs.oeff} opponentDeff={as.deff} pace={blendedPace ? (hs.poss + as.poss) / 2 : hs.poss} score={result.score.home} />
             <FormulaLine name={game.away.name} ownOeff={as.oeff} opponentDeff={hs.deff} pace={blendedPace ? (hs.poss + as.poss) / 2 : as.poss} score={result.score.away} />
           </div>;
@@ -547,8 +547,8 @@ function ScoreTeam({ team, teamRef, score, winner }: {
     <span className="score-team-code">{code}</span>
     <span className="score-team-name">{team?.name || teamRef.name}</span>
     <strong className={winner ? "score-winner" : ""}>{score === undefined ? "—" : formatScore(score)}</strong>
-    <small>{winner ? "PROJECTED WINNER" : "PROJECTED SCORE"}</small>
-    {score !== undefined && <small className="rounded-recommendation">ROUNDED · {Math.round(score)} PTS</small>}
+    <small>{winner ? "TAHMİNİ KAZANAN" : "TAHMİNİ SKOR"}</small>
+    {score !== undefined && <small className="rounded-recommendation">YUVARLANMIŞ · {Math.round(score)} SAYI</small>}
   </div>;
 }
 
@@ -558,12 +558,12 @@ function ProjectionComparison({ split, result, awayName, homeName }: {
   const homeScore = result?.score.home;
   const awayScore = result?.score.away;
   return <div className="comparison-card">
-    <span>{split === "2026" ? "2026 SEASON" : "LAST 3 GAMES"}</span>
+    <span>{split === "2026" ? "2026 SEZON GENELİ" : "SON 3 MAÇ (LAST 3)"}</span>
     <div className="comparison-score-row"><label>{awayName}</label><strong>{awayScore === undefined ? "—" : formatScore(awayScore)}</strong></div>
     <div className="comparison-score-row"><label>{homeName}</label><strong>{homeScore === undefined ? "—" : formatScore(homeScore)}</strong></div>
     <div className="comparison-totals">
-      <span>TOTAL <b>{result ? formatScore(result.score.home + result.score.away) : "—"}</b></span>
-      <span>MARGIN <b>{result ? formatScore(Math.abs(result.score.home - result.score.away)) : "—"}</b></span>
+      <span>TOPLAM <b>{result ? formatScore(result.score.home + result.score.away) : "—"}</b></span>
+      <span>FARK <b>{result ? formatScore(Math.abs(result.score.home - result.score.away)) : "—"}</b></span>
     </div>
   </div>;
 }
@@ -575,18 +575,18 @@ function MetricRows({ metric, game, editing, awayCode, homeCode, away, home, tea
   onMetric: DetailProps["onMetric"];
 }) {
   return <>{(["2026", "last3"] as Split[]).map((split) => <tr key={`${metric.key}-${split}`}>
-    {metric.key === "oeff" && <td className="metric-name" rowSpan={2}>{metric.label} <span>({metric.short})</span></td>}
+    {split === "2026" && <td className="metric-name" rowSpan={2}>{metric.label} <span>({metric.short})</span></td>}
     <td className="metric-cell">{editing && awayCode && away ? <MetricInput teamName={away.name} metric={metric} split={split}
       value={teamStats(awayCode, split)?.[metric.key] ?? ""} game={game} code={awayCode} onMetric={onMetric} />
-      : <><b>{formatMetric(teamStats(awayCode, split)?.[metric.key])}</b><small>{split === "2026" ? "2026" : "LAST 3"}</small></>}</td>
+      : <><b>{formatMetric(teamStats(awayCode, split)?.[metric.key])}</b><small>{split === "2026" ? "2026" : "SON 3"}</small></>}</td>
     <td className="metric-cell">{editing && homeCode && home ? <MetricInput teamName={home.name} metric={metric} split={split}
       value={teamStats(homeCode, split)?.[metric.key] ?? ""} game={game} code={homeCode} onMetric={onMetric} />
-      : <><b>{formatMetric(teamStats(homeCode, split)?.[metric.key])}</b><small>{split === "2026" ? "2026" : "LAST 3"}</small></>}</td>
+      : <><b>{formatMetric(teamStats(homeCode, split)?.[metric.key])}</b><small>{split === "2026" ? "2026" : "SON 3"}</small></>}</td>
   </tr>)}</>;
 }
 
 function formatMetric(value: number | undefined) {
-  return typeof value === "number" ? new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 }).format(value) : "—";
+  return typeof value === "number" ? new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 3 }).format(value) : "—";
 }
 
 function MetricInput({ teamName, metric, split, value, game, code, onMetric }: {
@@ -598,12 +598,12 @@ function MetricInput({ teamName, metric, split, value, game, code, onMetric }: {
   useEffect(() => { setDraft(String(value)); }, [value]);
   function save(raw: string) {
     const parsed = parseMetricInput(raw);
-    if (!parsed) { setError("Enter a positive number (comma or dot decimal)."); return; }
+    if (!parsed) { setError("Pozitif bir sayı girin (virgül veya nokta kullanabilirsiniz)."); return; }
     setError("");
     onMetric(game, code, split, metric.key, raw);
   }
-  return <label className="metric-input-label"><span>{split === "2026" ? "2026" : "LAST 3"} · {teamName}</span>
-    <input inputMode="decimal" aria-label={`${teamName} ${metric.label} ${split}`} value={draft}
+  return <label className="metric-input-label"><span>{split === "2026" ? "2026" : "SON 3"} · {teamName}</span>
+    <input inputMode="decimal" aria-label={`${teamName} ${metric.label} ${split === "2026" ? "2026" : "Son 3 Maç"}`} value={draft}
       onChange={(event) => setDraft(event.target.value)} onBlur={() => save(draft)}
       onKeyDown={(event) => { if (event.key === "Enter") save(draft); }} />
     {error && <small className="field-error">{error}</small>}
@@ -624,7 +624,7 @@ function FormulaLine({ name, ownOeff, opponentDeff, pace, score }: {
 
 function parseBackup(text: string, selectedMetric: keyof MetricSet): Record<string, Partial<Record<Split, Partial<MetricSet>>>> {
   const lines = text.trim().split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  if (!lines.length) throw new Error("Paste backup data or choose a CSV file first.");
+  if (!lines.length) throw new Error("Önce yedek veriyi yapıştırın veya bir CSV dosyası seçin.");
   const result: Record<string, Partial<Record<Split, Partial<MetricSet>>>> = {};
   const header = lines[0].toLowerCase().split(/[,\t;]/).map((item) => item.trim());
   if (header.includes("team") && header.includes("split")) {
@@ -640,7 +640,7 @@ function parseBackup(text: string, selectedMetric: keyof MetricSet): Record<stri
         const index = indexes[key];
         if (index !== undefined && values[index]) {
           const parsed = parseMetricInput(values[index]);
-          if (!parsed) throw new Error(`Invalid ${key} value for ${values[indexes.team]}.`);
+          if (!parsed) throw new Error(`${values[indexes.team]} için geçersiz ${key} değeri.`);
           metrics[key] = parsed;
         }
       }
@@ -672,12 +672,12 @@ function parseBackup(text: string, selectedMetric: keyof MetricSet): Record<stri
       if (!code) continue;
       const season = parseMetricInput(columns[seasonIndex]);
       const last3 = parseMetricInput(columns[last3Index] || "");
-      if (!season || !last3) throw new Error(`Invalid TeamRankings values for ${columns[teamIndex]}.`);
+      if (!season || !last3) throw new Error(`${columns[teamIndex]} için geçersiz TeamRankings değerleri.`);
       (result[code] ||= {})["2026"] = { ...result[code]?.["2026"], [metric]: season };
       (result[code] ||= {}).last3 = { ...result[code]?.last3, [metric]: last3 };
     }
   }
-  if (!Object.keys(result).length) throw new Error("No recognized NBA team rows found. Check the team names and headers.");
+  if (!Object.keys(result).length) throw new Error("Tanınan bir NBA takımı satırı bulunamadı. Takım adlarını ve başlıkları kontrol edin.");
   return result;
 }
 
