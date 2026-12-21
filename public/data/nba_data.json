@@ -1,12 +1,18 @@
 {
   "last_updated": "2026-12-21T12:00:00Z",
-  "health_checked_at": "2026-12-21T12:00:00Z",
+  "health_checked_at": "2026-12-21T20:28:31.158956+00:00",
   "timezone": "Europe/Istanbul",
   "source_status": "fallback_demo",
   "demo_only": true,
   "sources": {
-    "sofascore": { "status": "demo", "message": "Sample schedule for preview only; live refresh has not run." },
-    "teamrankings": { "status": "demo", "message": "Sample metrics for preview only; live refresh has not run." }
+    "sofascore": {
+      "status": "cached",
+      "message": "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/sport/basketball/scheduled-events/2026-12-20"
+    },
+    "teamrankings": {
+      "status": "cached",
+      "message": "TeamRankings oeff table yielded 0 of 30 mapped teams."
+    }
   },
   "games": [
     {
@@ -14,62 +20,476 @@
       "slate_date": "2026-12-20",
       "start_time": "2026-12-20T20:00:00Z",
       "status": "final",
-      "home": { "code": "NYK", "name": "New York Knicks" },
-      "away": { "code": "BOS", "name": "Boston Celtics" },
-      "score": { "home": 108, "away": 112 },
-      "projections": { "2026": { "home": 111.2982, "away": 114.0215 }, "last3": { "home": 112.209, "away": 114.6789 } }
+      "home": {
+        "code": "NYK",
+        "name": "New York Knicks"
+      },
+      "away": {
+        "code": "BOS",
+        "name": "Boston Celtics"
+      },
+      "score": {
+        "home": 108,
+        "away": 112
+      },
+      "projections": {
+        "2026": {
+          "home": 111.2982,
+          "away": 114.0215
+        },
+        "last3": {
+          "home": 112.209,
+          "away": 114.6789
+        }
+      }
     },
     {
       "id": "demo-2026-12-21-lal-gsw",
       "slate_date": "2026-12-21",
       "start_time": "2026-12-21T16:30:00Z",
       "status": "scheduled",
-      "home": { "code": "GSW", "name": "Golden State Warriors" },
-      "away": { "code": "LAL", "name": "Los Angeles Lakers" },
-      "score": { "home": null, "away": null },
-      "projections": { "2026": { "home": 115.874, "away": 114.456 }, "last3": { "home": 116.8535, "away": 116.655 } }
+      "home": {
+        "code": "GSW",
+        "name": "Golden State Warriors"
+      },
+      "away": {
+        "code": "LAL",
+        "name": "Los Angeles Lakers"
+      },
+      "score": {
+        "home": null,
+        "away": null
+      },
+      "projections": {
+        "2026": {
+          "home": 115.874,
+          "away": 114.456
+        },
+        "last3": {
+          "home": 116.8534,
+          "away": 116.655
+        }
+      }
     },
     {
       "id": "demo-2026-12-22-mia-den",
       "slate_date": "2026-12-22",
       "start_time": "2026-12-22T01:00:00Z",
       "status": "scheduled",
-      "home": { "code": "DEN", "name": "Denver Nuggets" },
-      "away": { "code": "MIA", "name": "Miami Heat" },
-      "score": { "home": null, "away": null },
-      "projections": { "2026": { "home": 113.1813, "away": 109.2775 }, "last3": { "home": 113.7136, "away": 109.6537 } }
+      "home": {
+        "code": "DEN",
+        "name": "Denver Nuggets"
+      },
+      "away": {
+        "code": "MIA",
+        "name": "Miami Heat"
+      },
+      "score": {
+        "home": null,
+        "away": null
+      },
+      "projections": {
+        "2026": {
+          "home": 113.1813,
+          "away": 109.2775
+        },
+        "last3": {
+          "home": 113.7136,
+          "away": 109.6536
+        }
+      }
     }
   ],
   "teams": {
-    "ATL": { "name": "Atlanta Hawks", "2026": { "oeff": 1.142, "deff": 1.158, "poss": 103.4 }, "last3": { "oeff": 1.171, "deff": 1.169, "poss": 104.1 } },
-    "BOS": { "name": "Boston Celtics", "2026": { "oeff": 1.174, "deff": 1.101, "poss": 99.8 }, "last3": { "oeff": 1.186, "deff": 1.093, "poss": 100.2 } },
-    "BKN": { "name": "Brooklyn Nets", "2026": { "oeff": 1.087, "deff": 1.149, "poss": 98.6 }, "last3": { "oeff": 1.071, "deff": 1.162, "poss": 97.9 } },
-    "CHA": { "name": "Charlotte Hornets", "2026": { "oeff": 1.095, "deff": 1.161, "poss": 100.8 }, "last3": { "oeff": 1.102, "deff": 1.155, "poss": 101.2 } },
-    "CHI": { "name": "Chicago Bulls", "2026": { "oeff": 1.112, "deff": 1.138, "poss": 101.1 }, "last3": { "oeff": 1.091, "deff": 1.151, "poss": 100.4 } },
-    "CLE": { "name": "Cleveland Cavaliers", "2026": { "oeff": 1.159, "deff": 1.103, "poss": 98.3 }, "last3": { "oeff": 1.147, "deff": 1.098, "poss": 99.1 } },
-    "DAL": { "name": "Dallas Mavericks", "2026": { "oeff": 1.145, "deff": 1.132, "poss": 100.7 }, "last3": { "oeff": 1.166, "deff": 1.151, "poss": 101.8 } },
-    "DEN": { "name": "Denver Nuggets", "2026": { "oeff": 1.167, "deff": 1.118, "poss": 99.5 }, "last3": { "oeff": 1.181, "deff": 1.105, "poss": 100.1 } },
-    "DET": { "name": "Detroit Pistons", "2026": { "oeff": 1.121, "deff": 1.137, "poss": 101.8 }, "last3": { "oeff": 1.136, "deff": 1.124, "poss": 102.2 } },
-    "GSW": { "name": "Golden State Warriors", "2026": { "oeff": 1.148, "deff": 1.129, "poss": 101.2 }, "last3": { "oeff": 1.153, "deff": 1.141, "poss": 102.1 } },
-    "HOU": { "name": "Houston Rockets", "2026": { "oeff": 1.119, "deff": 1.107, "poss": 99.4 }, "last3": { "oeff": 1.132, "deff": 1.089, "poss": 100.3 } },
-    "IND": { "name": "Indiana Pacers", "2026": { "oeff": 1.153, "deff": 1.166, "poss": 103.1 }, "last3": { "oeff": 1.144, "deff": 1.171, "poss": 103.9 } },
-    "LAC": { "name": "LA Clippers", "2026": { "oeff": 1.135, "deff": 1.119, "poss": 98.1 }, "last3": { "oeff": 1.159, "deff": 1.106, "poss": 97.8 } },
-    "LAL": { "name": "Los Angeles Lakers", "2026": { "oeff": 1.151, "deff": 1.142, "poss": 100.4 }, "last3": { "oeff": 1.169, "deff": 1.136, "poss": 101.0 } },
-    "MEM": { "name": "Memphis Grizzlies", "2026": { "oeff": 1.131, "deff": 1.116, "poss": 101.5 }, "last3": { "oeff": 1.147, "deff": 1.101, "poss": 102.4 } },
-    "MIA": { "name": "Miami Heat", "2026": { "oeff": 1.119, "deff": 1.108, "poss": 97.7 }, "last3": { "oeff": 1.126, "deff": 1.091, "poss": 98.3 } },
-    "MIL": { "name": "Milwaukee Bucks", "2026": { "oeff": 1.166, "deff": 1.151, "poss": 100.9 }, "last3": { "oeff": 1.181, "deff": 1.174, "poss": 101.6 } },
-    "MIN": { "name": "Minnesota Timberwolves", "2026": { "oeff": 1.148, "deff": 1.091, "poss": 99.0 }, "last3": { "oeff": 1.141, "deff": 1.084, "poss": 98.8 } },
-    "NOP": { "name": "New Orleans Pelicans", "2026": { "oeff": 1.129, "deff": 1.147, "poss": 100.2 }, "last3": { "oeff": 1.136, "deff": 1.154, "poss": 100.7 } },
-    "NYK": { "name": "New York Knicks", "2026": { "oeff": 1.152, "deff": 1.111, "poss": 98.8 }, "last3": { "oeff": 1.167, "deff": 1.103, "poss": 99.3 } },
-    "OKC": { "name": "Oklahoma City Thunder", "2026": { "oeff": 1.169, "deff": 1.079, "poss": 100.1 }, "last3": { "oeff": 1.182, "deff": 1.086, "poss": 100.8 } },
-    "ORL": { "name": "Orlando Magic", "2026": { "oeff": 1.128, "deff": 1.097, "poss": 99.1 }, "last3": { "oeff": 1.115, "deff": 1.089, "poss": 98.7 } },
-    "PHI": { "name": "Philadelphia 76ers", "2026": { "oeff": 1.139, "deff": 1.129, "poss": 99.6 }, "last3": { "oeff": 1.144, "deff": 1.142, "poss": 100.0 } },
-    "PHX": { "name": "Phoenix Suns", "2026": { "oeff": 1.151, "deff": 1.137, "poss": 99.3 }, "last3": { "oeff": 1.138, "deff": 1.148, "poss": 98.9 } },
-    "POR": { "name": "Portland Trail Blazers", "2026": { "oeff": 1.108, "deff": 1.155, "poss": 101.0 }, "last3": { "oeff": 1.121, "deff": 1.146, "poss": 101.7 } },
-    "SAC": { "name": "Sacramento Kings", "2026": { "oeff": 1.137, "deff": 1.158, "poss": 101.6 }, "last3": { "oeff": 1.153, "deff": 1.171, "poss": 102.5 } },
-    "SAS": { "name": "San Antonio Spurs", "2026": { "oeff": 1.123, "deff": 1.141, "poss": 100.6 }, "last3": { "oeff": 1.134, "deff": 1.132, "poss": 101.1 } },
-    "TOR": { "name": "Toronto Raptors", "2026": { "oeff": 1.116, "deff": 1.145, "poss": 101.9 }, "last3": { "oeff": 1.127, "deff": 1.136, "poss": 102.6 } },
-    "UTA": { "name": "Utah Jazz", "2026": { "oeff": 1.127, "deff": 1.169, "poss": 102.0 }, "last3": { "oeff": 1.139, "deff": 1.177, "poss": 102.8 } },
-    "WAS": { "name": "Washington Wizards", "2026": { "oeff": 1.104, "deff": 1.178, "poss": 102.7 }, "last3": { "oeff": 1.112, "deff": 1.186, "poss": 103.2 } }
+    "ATL": {
+      "name": "Atlanta Hawks",
+      "2026": {
+        "oeff": 1.142,
+        "deff": 1.158,
+        "poss": 103.4
+      },
+      "last3": {
+        "oeff": 1.171,
+        "deff": 1.169,
+        "poss": 104.1
+      }
+    },
+    "BOS": {
+      "name": "Boston Celtics",
+      "2026": {
+        "oeff": 1.174,
+        "deff": 1.101,
+        "poss": 99.8
+      },
+      "last3": {
+        "oeff": 1.186,
+        "deff": 1.093,
+        "poss": 100.2
+      }
+    },
+    "BKN": {
+      "name": "Brooklyn Nets",
+      "2026": {
+        "oeff": 1.087,
+        "deff": 1.149,
+        "poss": 98.6
+      },
+      "last3": {
+        "oeff": 1.071,
+        "deff": 1.162,
+        "poss": 97.9
+      }
+    },
+    "CHA": {
+      "name": "Charlotte Hornets",
+      "2026": {
+        "oeff": 1.095,
+        "deff": 1.161,
+        "poss": 100.8
+      },
+      "last3": {
+        "oeff": 1.102,
+        "deff": 1.155,
+        "poss": 101.2
+      }
+    },
+    "CHI": {
+      "name": "Chicago Bulls",
+      "2026": {
+        "oeff": 1.112,
+        "deff": 1.138,
+        "poss": 101.1
+      },
+      "last3": {
+        "oeff": 1.091,
+        "deff": 1.151,
+        "poss": 100.4
+      }
+    },
+    "CLE": {
+      "name": "Cleveland Cavaliers",
+      "2026": {
+        "oeff": 1.159,
+        "deff": 1.103,
+        "poss": 98.3
+      },
+      "last3": {
+        "oeff": 1.147,
+        "deff": 1.098,
+        "poss": 99.1
+      }
+    },
+    "DAL": {
+      "name": "Dallas Mavericks",
+      "2026": {
+        "oeff": 1.145,
+        "deff": 1.132,
+        "poss": 100.7
+      },
+      "last3": {
+        "oeff": 1.166,
+        "deff": 1.151,
+        "poss": 101.8
+      }
+    },
+    "DEN": {
+      "name": "Denver Nuggets",
+      "2026": {
+        "oeff": 1.167,
+        "deff": 1.118,
+        "poss": 99.5
+      },
+      "last3": {
+        "oeff": 1.181,
+        "deff": 1.105,
+        "poss": 100.1
+      }
+    },
+    "DET": {
+      "name": "Detroit Pistons",
+      "2026": {
+        "oeff": 1.121,
+        "deff": 1.137,
+        "poss": 101.8
+      },
+      "last3": {
+        "oeff": 1.136,
+        "deff": 1.124,
+        "poss": 102.2
+      }
+    },
+    "GSW": {
+      "name": "Golden State Warriors",
+      "2026": {
+        "oeff": 1.148,
+        "deff": 1.129,
+        "poss": 101.2
+      },
+      "last3": {
+        "oeff": 1.153,
+        "deff": 1.141,
+        "poss": 102.1
+      }
+    },
+    "HOU": {
+      "name": "Houston Rockets",
+      "2026": {
+        "oeff": 1.119,
+        "deff": 1.107,
+        "poss": 99.4
+      },
+      "last3": {
+        "oeff": 1.132,
+        "deff": 1.089,
+        "poss": 100.3
+      }
+    },
+    "IND": {
+      "name": "Indiana Pacers",
+      "2026": {
+        "oeff": 1.153,
+        "deff": 1.166,
+        "poss": 103.1
+      },
+      "last3": {
+        "oeff": 1.144,
+        "deff": 1.171,
+        "poss": 103.9
+      }
+    },
+    "LAC": {
+      "name": "LA Clippers",
+      "2026": {
+        "oeff": 1.135,
+        "deff": 1.119,
+        "poss": 98.1
+      },
+      "last3": {
+        "oeff": 1.159,
+        "deff": 1.106,
+        "poss": 97.8
+      }
+    },
+    "LAL": {
+      "name": "Los Angeles Lakers",
+      "2026": {
+        "oeff": 1.151,
+        "deff": 1.142,
+        "poss": 100.4
+      },
+      "last3": {
+        "oeff": 1.169,
+        "deff": 1.136,
+        "poss": 101.0
+      }
+    },
+    "MEM": {
+      "name": "Memphis Grizzlies",
+      "2026": {
+        "oeff": 1.131,
+        "deff": 1.116,
+        "poss": 101.5
+      },
+      "last3": {
+        "oeff": 1.147,
+        "deff": 1.101,
+        "poss": 102.4
+      }
+    },
+    "MIA": {
+      "name": "Miami Heat",
+      "2026": {
+        "oeff": 1.119,
+        "deff": 1.108,
+        "poss": 97.7
+      },
+      "last3": {
+        "oeff": 1.126,
+        "deff": 1.091,
+        "poss": 98.3
+      }
+    },
+    "MIL": {
+      "name": "Milwaukee Bucks",
+      "2026": {
+        "oeff": 1.166,
+        "deff": 1.151,
+        "poss": 100.9
+      },
+      "last3": {
+        "oeff": 1.181,
+        "deff": 1.174,
+        "poss": 101.6
+      }
+    },
+    "MIN": {
+      "name": "Minnesota Timberwolves",
+      "2026": {
+        "oeff": 1.148,
+        "deff": 1.091,
+        "poss": 99.0
+      },
+      "last3": {
+        "oeff": 1.141,
+        "deff": 1.084,
+        "poss": 98.8
+      }
+    },
+    "NOP": {
+      "name": "New Orleans Pelicans",
+      "2026": {
+        "oeff": 1.129,
+        "deff": 1.147,
+        "poss": 100.2
+      },
+      "last3": {
+        "oeff": 1.136,
+        "deff": 1.154,
+        "poss": 100.7
+      }
+    },
+    "NYK": {
+      "name": "New York Knicks",
+      "2026": {
+        "oeff": 1.152,
+        "deff": 1.111,
+        "poss": 98.8
+      },
+      "last3": {
+        "oeff": 1.167,
+        "deff": 1.103,
+        "poss": 99.3
+      }
+    },
+    "OKC": {
+      "name": "Oklahoma City Thunder",
+      "2026": {
+        "oeff": 1.169,
+        "deff": 1.079,
+        "poss": 100.1
+      },
+      "last3": {
+        "oeff": 1.182,
+        "deff": 1.086,
+        "poss": 100.8
+      }
+    },
+    "ORL": {
+      "name": "Orlando Magic",
+      "2026": {
+        "oeff": 1.128,
+        "deff": 1.097,
+        "poss": 99.1
+      },
+      "last3": {
+        "oeff": 1.115,
+        "deff": 1.089,
+        "poss": 98.7
+      }
+    },
+    "PHI": {
+      "name": "Philadelphia 76ers",
+      "2026": {
+        "oeff": 1.139,
+        "deff": 1.129,
+        "poss": 99.6
+      },
+      "last3": {
+        "oeff": 1.144,
+        "deff": 1.142,
+        "poss": 100.0
+      }
+    },
+    "PHX": {
+      "name": "Phoenix Suns",
+      "2026": {
+        "oeff": 1.151,
+        "deff": 1.137,
+        "poss": 99.3
+      },
+      "last3": {
+        "oeff": 1.138,
+        "deff": 1.148,
+        "poss": 98.9
+      }
+    },
+    "POR": {
+      "name": "Portland Trail Blazers",
+      "2026": {
+        "oeff": 1.108,
+        "deff": 1.155,
+        "poss": 101.0
+      },
+      "last3": {
+        "oeff": 1.121,
+        "deff": 1.146,
+        "poss": 101.7
+      }
+    },
+    "SAC": {
+      "name": "Sacramento Kings",
+      "2026": {
+        "oeff": 1.137,
+        "deff": 1.158,
+        "poss": 101.6
+      },
+      "last3": {
+        "oeff": 1.153,
+        "deff": 1.171,
+        "poss": 102.5
+      }
+    },
+    "SAS": {
+      "name": "San Antonio Spurs",
+      "2026": {
+        "oeff": 1.123,
+        "deff": 1.141,
+        "poss": 100.6
+      },
+      "last3": {
+        "oeff": 1.134,
+        "deff": 1.132,
+        "poss": 101.1
+      }
+    },
+    "TOR": {
+      "name": "Toronto Raptors",
+      "2026": {
+        "oeff": 1.116,
+        "deff": 1.145,
+        "poss": 101.9
+      },
+      "last3": {
+        "oeff": 1.127,
+        "deff": 1.136,
+        "poss": 102.6
+      }
+    },
+    "UTA": {
+      "name": "Utah Jazz",
+      "2026": {
+        "oeff": 1.127,
+        "deff": 1.169,
+        "poss": 102.0
+      },
+      "last3": {
+        "oeff": 1.139,
+        "deff": 1.177,
+        "poss": 102.8
+      }
+    },
+    "WAS": {
+      "name": "Washington Wizards",
+      "2026": {
+        "oeff": 1.104,
+        "deff": 1.178,
+        "poss": 102.7
+      },
+      "last3": {
+        "oeff": 1.112,
+        "deff": 1.186,
+        "poss": 103.2
+      }
+    }
   }
 }
