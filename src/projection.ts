@@ -30,7 +30,7 @@ export function projectScore(
 }
 
 export function formatScore(value: number): string {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("tr-TR", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(value);
