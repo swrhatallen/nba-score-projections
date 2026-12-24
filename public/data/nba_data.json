@@ -1,6 +1,6 @@
 {
   "last_updated": "2026-12-21T12:00:00Z",
-  "health_checked_at": "2026-12-24T01:27:19.496958+00:00",
+  "health_checked_at": "2026-12-24T08:46:36.565957+00:00",
   "timezone": "Europe/Istanbul",
   "source_status": "fallback_demo",
   "demo_only": true,
@@ -11,7 +11,7 @@
     },
     "teamrankings": {
       "status": "cached",
-      "message": "TeamRankings oeff table yielded 0 of 30 mapped teams."
+      "message": "TeamRankings oeff page has no data table."
     }
   },
   "games": [
