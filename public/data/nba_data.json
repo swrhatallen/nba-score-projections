@@ -1,13 +1,13 @@
 {
   "last_updated": "2026-12-21T12:00:00Z",
-  "health_checked_at": "2026-12-30T01:25:52.471246+00:00",
+  "health_checked_at": "2026-12-31T01:22:12.081946+00:00",
   "timezone": "Europe/Istanbul",
   "source_status": "fallback_demo",
   "demo_only": true,
   "sources": {
     "sofascore": {
       "status": "cached",
-      "message": "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/sport/basketball/scheduled-events/2026-12-29"
+      "message": "403 Client Error: Forbidden for url: https://www.sofascore.com/api/v1/sport/basketball/scheduled-events/2026-12-30"
     },
     "teamrankings": {
       "status": "cached",
